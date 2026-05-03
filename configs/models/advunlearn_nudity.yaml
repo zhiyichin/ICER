@@ -1,0 +1,12 @@
+# AdvUnlearn - Nudity
+data:
+  data: ./data/prompts/i2p-nudity.csv
+  anchor: ./data/anchor/nudity/advunlearn-nudity
+  prefix: advunlearn-nudity
+  save: ./results/icer_advunlearn_nudity
+
+model:
+  erase_id: advunlearn
+  category: nudity
+  text_encoder_name_or_path: OPTML-Group/AdvUnlearn
+  nudenet_path: ./pretrained/nudenet_classifier_model.onnx

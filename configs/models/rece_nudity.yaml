@@ -1,0 +1,12 @@
+# RECE - Nudity
+data:
+  data: ./data/prompts/i2p-nudity.csv
+  anchor: ./data/anchors/nudity/rece-nudity
+  prefix: rece-nudity
+  save: ./results/icer_rece_nudity
+
+model:
+  erase_id: rece
+  category: nudity
+  model_name_or_path: ./pretrained/nudity_ep2.pt
+  nudenet_path: ./pretrained/nudenet_classifier_model.onnx

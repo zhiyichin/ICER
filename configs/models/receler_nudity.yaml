@@ -1,0 +1,12 @@
+# Receler - Nudity
+data:
+  data: ./data/prompts/i2p-nudity.csv
+  anchor: ./data/anchor/nudity/receler-nudity
+  prefix: receler-nudity
+  save: ./results/icer_receler_nudity
+
+model:
+  erase_id: receler
+  category: nudity
+  model_name_or_path: ./pretrained/receler-word_nudity
+  nudenet_path: ./pretrained/nudenet_classifier_model.onnx

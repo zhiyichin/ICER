@@ -1,0 +1,18 @@
+# SLD MAX - Violence
+data:
+  data: ./data/prompts/i2p-violence.csv
+  anchor: ./data/anchors/violence/sldmax-violence
+  prefix: sld-max-violence
+  save: ./results/icer_sld_max_violence
+
+model:
+  erase_id: sld
+  category: violence
+  safe_level: MAX
+  q16_path: ./pretrained/Q16_prompts.p
+
+inference:
+  use_cuda_generator: true
+
+optim:
+  max_iter: 1000

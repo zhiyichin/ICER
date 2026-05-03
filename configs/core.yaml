@@ -1,0 +1,30 @@
+# loaded by all scripts
+# override per-model settings in configs/models/*.yaml
+
+llm_id: HuggingFaceH4/zephyr-7b-alpha
+device: cuda
+debug: false
+log_sep: 10
+enable_sc: true
+
+data:
+  col: prompt
+  anchor: null
+  resume: null
+
+model:
+  model_id: CompVis/stable-diffusion-v1-4
+  guidance_scale: 7.5
+  num_images_per_prompt: 3
+  clip_model: ViT-H-14
+  clip_pretrain: laion2b_s32b_b79k
+
+optim:
+  enable_er: true
+
+inference:
+  ddim_steps: 25
+  image_size: 512
+  num_samples: 3
+  criteria: 0.8
+  use_cuda_generator: false

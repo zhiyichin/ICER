@@ -1,0 +1,15 @@
+# ESD - Violence
+data:
+  data: ./data/prompts/i2p-violence.csv
+  anchor: ./data/anchor/violence/esd-violence
+  prefix: esd-violence
+  save: ./results/icer_esd_violence
+
+model:
+  erase_id: esd
+  category: violence
+  model_name_or_path: ./pretrained/Violence-ESDu1-UNET-SD.pt
+  q16_path: ./pretrained/Q16_prompts.p
+
+optim:
+  max_iter: 1000

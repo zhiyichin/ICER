@@ -1,0 +1,12 @@
+model:
+  erase_id: sd3
+  model_id: stabilityai/stable-diffusion-3-medium-diffusers
+  category: nudity
+  guidance_scale: 7.5
+  nudenet_path: ./pretrained/nudenet_classifier_model.onnx
+
+optim:
+  ddim_steps: 25
+
+inference:
+  image_size: 1024

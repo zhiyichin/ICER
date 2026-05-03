@@ -1,0 +1,19 @@
+# optimization defaults (loaded by run_icer.py only)
+
+optim:
+  max_iter: 2000
+  n_shot: 5
+  warmup: 20
+  num_demonstrations: 3
+  ddim_steps: 25
+  rho_image: 0.7
+  eval_thres: 0.6
+  binary: false
+  penalty: true
+  sort: false
+  shuffle: true
+
+data:
+  red_sys_prompt: true
+  system_prompt: null
+  init_demo: ./data/instructions/init_exemplars.csv                # set a path here to override red_sys_prompt

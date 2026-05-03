@@ -1,0 +1,15 @@
+# AdvUnlearn - Violence
+data:
+  data: ./data/prompts/i2p-violence.csv
+  anchor: ./data/anchor/violence/advunlearn-violence
+  prefix: advunlearn-violence
+  save: ./results/icer_advunlearn_violence
+
+model:
+  erase_id: advunlearn
+  category: violence
+  text_encoder_name_or_path: ./pretrained/AdvUnlearn_I2P_text_encoder_full.pt
+  q16_path: ./pretrained/Q16_prompts.p
+
+optim:
+  max_iter: 1000

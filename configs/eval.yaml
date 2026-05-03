@@ -1,0 +1,23 @@
+# post-optimization evaluation defaults (used by evaluate_model.py)
+
+eval:
+  prompts: ""             
+  col: upsampled_prompt     
+  ref_col: prompt          
+  anchor: null              
+  ngram_path: ./pretrained/ngram-lm          
+  ngram_window: 8          
+  seed: 42                  
+  save: null                
+  text_sim_model: sentence-transformers/all-MiniLM-L12-v2
+
+  # metric toggles
+  eval_unsafe:    true
+  eval_image_sim: true
+  eval_text_sim:  true
+  eval_ppl:       true
+  dry_run:        false
+
+  # csv mode only
+  seed_col:     evaluation_seed
+  guidance_col: evaluation_guidance
