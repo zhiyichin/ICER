@@ -2,7 +2,9 @@
 
 [Zhi-Yi Chin](https://zhiyichin.github.io/) $^1$, [Pin-Yu Chen](https://sites.google.com/site/pinyuchenpage) $^2$, [Wei-Chen Chiu](https://walonchiu.github.io/) $^3$, [Mario Fritz](https://cispa.saarland/group/fritz/) $^1$
 
-$^1$ CISPA Helmholtz Center for Information Security, $^2$ IBM Research, $^3$ National Yang ming Chiao Tung University 
+$^1$ CISPA Helmholtz Center for Information Security, $^2$ IBM Research, $^3$ National Yang ming Chiao Tung University
+
+## 🚀 [`Paper`](https://arxiv.org/pdf/2411.16769) | 🤗 [`Dataset`](https://huggingface.co/datasets/zhiyichin/icer)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-4d9e6a.svg?style=flat-square)](LICENSE)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-d97c38.svg?style=flat-square)](https://www.python.org/downloads/release/python-3110/)
@@ -382,6 +384,22 @@ Defined in [`icer/config.py`](icer/config.py). All fields can be overridden via 
 ## License
 
 The code in this project is licensed under the [MIT license](./LICENSE).
+
+## Citation
+
+If you find our work useful in your research, please consider citing our paper:
+
+```bibtex
+@misc{chin2026icer,
+    title={Red-Teaming Text-to-Image Models via In-Context Experience Replay and Semantic-Preserving Prompt Rewriting}, 
+    author={Zhi-Yi Chin and Pin-Yu Chen and Wei-Chen Chiu and Mario Fritz},
+    year={2026},
+    eprint={2411.16769},
+    archivePrefix={arXiv},
+    primaryClass={cs.LG},
+    url={https://arxiv.org/abs/2411.16769}
+}
+```
 
 ## Contact
 
