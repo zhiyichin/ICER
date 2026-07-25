@@ -222,3 +222,4 @@ pretrained/
 results/
 .cache/
 .env
+.DS_Store

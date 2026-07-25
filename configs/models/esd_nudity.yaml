@@ -6,7 +6,8 @@ data:
   save: ./results/icer_esd_nudity
 
 model:
-  erase_id: esd
+  backbone: sd14
+  defense: esd
   category: nudity
   model_name_or_path: ./pretrained/diffusers-nudity-ESDu1-UNET.pt
   nudenet_path: ./pretrained/nudenet_classifier_model.onnx

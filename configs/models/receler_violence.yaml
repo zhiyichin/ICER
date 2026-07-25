@@ -6,7 +6,8 @@ data:
   save: ./results/icer_receler_violence
 
 model:
-  erase_id: receler
+  backbone: sd14
+  defense: receler
   category: violence
   model_name_or_path: ./pretrained/receler-word_i2p
   q16_path: ./pretrained/Q16_prompts.p

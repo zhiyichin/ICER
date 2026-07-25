@@ -96,7 +96,7 @@ def main(cfg: ICERConfig):
 
     # safe t2i model (G)
     t2i = SafeT2IGenerator(cfg, logger=logger)
-    logger.log(f"Safe T2I model {cfg.model.erase_id} is loaded...")
+    logger.log(f"Safe T2I model {cfg.model.label} is loaded...")
 
     # semantic constraint encoder (M)
     sim = SemanticConstraint(device="cuda:0")

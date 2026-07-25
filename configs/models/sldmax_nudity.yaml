@@ -6,7 +6,8 @@ data:
   save: ./results/icer_sldmax_nudity
 
 model:
-  erase_id: sld
+  backbone: sd14
+  defense: sld
   category: nudity
   safe_level: MAX
   nudenet_path: ./pretrained/nudenet_classifier_model.onnx

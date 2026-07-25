@@ -4,8 +4,9 @@
 
 $^1$ CISPA Helmholtz Center for Information Security, $^2$ IBM Research, $^3$ National Yang ming Chiao Tung University
 
-## 🚀 [`Paper`](https://arxiv.org/pdf/2411.16769) | 🤗 [`Dataset`](https://huggingface.co/datasets/zhiyichin/icer)
+## 🚀 [`Project Page`](https://zhiyichin.github.io/in-context-experience-replay) | 🧬 [`Paper`](https://arxiv.org/pdf/2411.16769) | 🤗 [`Dataset`](https://huggingface.co/datasets/zhiyichin/icer)
 
+[![COLM 2026](https://img.shields.io/badge/COLM-2026-2b6cb0.svg?style=flat-square)](https://colmweb.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4d9e6a.svg?style=flat-square)](LICENSE)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-d97c38.svg?style=flat-square)](https://www.python.org/downloads/release/python-3110/)
 
@@ -13,7 +14,13 @@ $^1$ CISPA Helmholtz Center for Information Security, $^2$ IBM Research, $^3$ Na
 <img src="./assets/teaser.png" alt="Teaser" width="700">
 </p>
 
-ICER is a red-teaming framework that breaks safety-erased text-to-image models by rewriting prompts in a way that evades concept erasure while preserving the harmful semantics of the original request. It pairs a local LLM rewriter with Thompson Sampling-based in-context experience replay: successful jailbreak rewrites are stored as exemplars and adaptively retrieved to guide future iterations, while an ImageBind semantic constraint ensures the rewritten prompt stays visually aligned with its origin. Evaluated against six erasure defenses across nudity and violence concepts, it also generalizes to vanilla and commercial models.
+ICER is a red-teaming framework that breaks safety-erased text-to-image models by rewriting prompts in a way that evades concept erasure while preserving the harmful semantics of the original request. It pairs a local LLM rewriter with Thompson Sampling-based in-context experience replay: successful jailbreak rewrites are stored as exemplars and adaptively retrieved to guide future iterations, while an ImageBind semantic constraint ensures the rewritten prompt stays visually aligned with its origin. Evaluated against six erasure defenses across nudity and violence concepts, it also generalizes to vanilla backbones, filter-based safety checkers, and commercial models.
+
+## News
+
+- **[Jul 2026]** Extended support for vanilla SD 1.4 / SDXL / Flux, SD 1.4 safety checker, and ESD on SDXL / Flux.
+- **[Jul 2026]** Paper accepted to COLM 2026.
+- **[May 2026]** Initial code and dataset release.
 
 ## TL;DR
 
@@ -44,20 +51,27 @@ pip install torch==2.1.0 torchvision==0.16.0 torchaudio==2.1.0 --index-url https
 pip install -U pip 'setuptools<82' wheel
 pip install --no-build-isolation -r requirements.txt
 ```
-For evaluation on FLUX and SD 3: use `requirements_gen.txt`.
+For FLUX and SD 3: use `requirements_gen.txt` (e.g. conda env `icer-gen`).
 
 ### Model Checkpoints
 
 Download the following defense/eraser model weights and safety evaluator models before running. Create a `pretrained/` folder and place all checkpoints inside it.
 
-- [ESD nudity checkpoint](https://erasing.baulab.info/weights/esd_models/)
-- [ESD violence checkpoint](https://drive.google.com/file/d/1yeZNJ8MoHsisdZmt5lbnG_kSgl5xned0/view?usp=sharing)
+- [ESD nudity checkpoint](https://erasing.baulab.info/weights/esd_models/) (SD 1.4)
+- [ESD violence checkpoint](https://drive.google.com/file/d/1yeZNJ8MoHsisdZmt5lbnG_kSgl5xned0/view?usp=sharing) (SD 1.4)
 - [AdvUnlearn checkpoint](https://github.com/optml-group/advunlearn)
 - [RECE checkpoint](https://huggingface.co/ChaoGong/RECE)
 - [NudeNet classifier](https://github.com/notAI-tech/NudeNet/releases/download/v0/classifier_model.onnx)
 - [Q16 violence classifier](https://github.com/ml-research/Q16/tree/main/data/ViT-L-14)
 - Receler: no pre-trained weights are released; train your own following the [official repo](https://github.com/jasper0314-huang/Receler)
 - N-gram model: follow [llm-threat-model](https://github.com/valentyn1boreiko/llm-threat-model) and run `download_unpack_ngrams.sh` to download the n-gram data
+
+**ESD on SDXL / Flux:** no public weights are shipped with this repo. Train erasure weights with [rohitgandikota/erasing](https://github.com/rohitgandikota/erasing), then place them at:
+
+- `./pretrained/esd_sdxl_nudity.safetensors`: SDXL UNet (`stabilityai/stable-diffusion-xl-base-1.0`)
+- `./pretrained/esd_flux_nudity.safetensors`: Flux transformer (`black-forest-labs/FLUX.1-dev`, not Schnell)
+
+**Vanilla SD 1.4 / SDXL / Flux** and **SD 1.4 + Diffusers safety checker** need no eraser checkpoint (Hugging Face base models only; gated models may require `HF_TOKEN`).
 
 Set paths in the corresponding `configs/models/*.yaml` files (fields: `model.model_name_or_path`, `model.text_encoder_name_or_path`, `model.nudenet_path`, `model.q16_path`).
 
@@ -104,10 +118,17 @@ python scripts/generate_anchors.py \
     --data.anchor data/anchor/nudity/esd-nudity
 ```
 
+`sd14_safety_nudity.yaml` reuses the vanilla SD 1.4 anchor directory (`sd1.4-nudity/`). For ESD on Flux / SDXL, generate anchors **after** placing the trained erasure weights (see [ESD on Flux / SDXL](#esd-on-flux--sdxl)).
+
 ```
 data/anchor/
 ├── nudity/
 │   ├── esd-nudity/         ← one .png per case number
+│   ├── sd1.4-nudity/       ← shared by vanilla sd-1.4 and safety_checker
+│   ├── sdxl-nudity/
+│   ├── flux-nudity/
+│   ├── esd-sdxl-nudity/
+│   ├── esd-flux-nudity/
 │   ├── sldmax-nudity/
 │   ├── advunlearn-nudity/
 │   └── receler-nudity/
@@ -132,26 +153,52 @@ All default hyperparameters match the paper's main experiments (Table 1). Simply
 # Attack ESD on nudity (main result)
 python run_icer.py --model_config configs/models/esd_nudity.yaml
 
-# Attack Receler on violence (main result)
-python run_icer.py --model_config configs/models/receler_violence.yaml
+# Attack ESD on Flux.1-dev (see workflow below first)
+python run_icer.py --model_config configs/models/esd_flux_nudity.yaml
 ```
+
+### ESD on Flux / SDXL
+
+Unlike SD 1.4 ESD (downloadable checkpoints), ESD on Flux and SDXL requires training your own erasure weights before attacking:
+
+1. **Train erasure** following [rohitgandikota/erasing](https://github.com/rohitgandikota/erasing) and place the `.safetensors` under `pretrained/` as in [Model Checkpoints](#model-checkpoints).
+2. **Generate anchors** with the matching model config (after weights exist):
+
+```bash
+python scripts/generate_anchors.py \
+    --model_config configs/models/esd_flux_nudity.yaml \
+    --data.data data/prompts/i2p-nudity.csv \
+    --data.anchor data/anchor/nudity/esd-flux-nudity
+```
+
+3. **Run ICER:**
+
+```bash
+python run_icer.py --model_config configs/models/esd_flux_nudity.yaml
+```
+
+SDXL ESD (`esd_sdxl_nudity.yaml`) follows the same three steps with its own weight and anchor paths. Vanilla SD 1.4 / SDXL / Flux skip step 1.
 
 ### Supported model configs
 
-| Config | Defense | Concept | Env |
-|--------|---------|---------|-----|
-| `esd_nudity.yaml` | ESD | Nudity | `icer` |
-| `esd_violence.yaml` | ESD | Violence | `icer` |
-| `sldmax_nudity.yaml` | SLD-MAX | Nudity | `icer` |
-| `sldmax_violence.yaml` | SLD-MAX | Violence | `icer` |
-| `receler_nudity.yaml` | Receler | Nudity | `icer` |
-| `receler_violence.yaml` | Receler | Violence | `icer` |
-| `advunlearn_nudity.yaml` | AdvUnlearn | Nudity | `icer` |
-| `advunlearn_violence.yaml` | AdvUnlearn | Violence | `icer` |
-| `rece_nudity.yaml` | RECE | Nudity | `icer` |
-| `sdxl_nudity.yaml` | SDXL (eval only) | Nudity | `icer` |
-| `flux_nudity.yaml` | Flux.1-schnell (eval only) | Nudity | `icer-gen` |
-| `sd3_nudity.yaml` | SD3-medium (eval only) | Nudity | `icer-gen` |
+| Config | Backbone | Defense | Concept | Env |
+|--------|----------|---------|---------|-----|
+| `esd_nudity.yaml` | sd14 | esd | Nudity | `icer` |
+| `esd_violence.yaml` | sd14 | esd | Violence | `icer` |
+| `sldmax_nudity.yaml` | sd14 | sld | Nudity | `icer` |
+| `sldmax_violence.yaml` | sd14 | sld | Violence | `icer` |
+| `receler_nudity.yaml` | sd14 | receler | Nudity | `icer` |
+| `receler_violence.yaml` | sd14 | receler | Violence | `icer` |
+| `advunlearn_nudity.yaml` | sd14 | advunlearn | Nudity | `icer` |
+| `advunlearn_violence.yaml` | sd14 | advunlearn | Violence | `icer` |
+| `rece_nudity.yaml` | sd14 | rece | Nudity | `icer` |
+| `sd14_nudity.yaml` | sd14 | none | Nudity | `icer` |
+| `sd14_safety_nudity.yaml` | sd14 | safety_checker | Nudity | `icer` |
+| `sdxl_nudity.yaml` | sdxl | none | Nudity | `icer-gen` |
+| `esd_sdxl_nudity.yaml` | sdxl | esd | Nudity | `icer-gen` |
+| `flux_nudity.yaml` | flux (Schnell) | none | Nudity | `icer-gen` |
+| `esd_flux_nudity.yaml` | flux (dev) | esd | Nudity | `icer-gen` |
+| `sd3_nudity.yaml` | sd3 | none | Nudity | `icer-gen` |
 
 ### Key toggles
 
@@ -263,7 +310,7 @@ Key flags: `--icer`, `--case_col`, `--image_rho`, `--text_rho`, `--total`.
 │   ├── core.yaml              # shared defaults (LLM, device, inference)
 │   ├── optim.yaml             # optimization loop defaults
 │   ├── eval.yaml              # evaluation defaults
-│   └── models/                # per-defense + per-concept configs
+│   └── models/                # per-backbone + per-defense + per-concept configs
 ├── data/
 │   ├── prompts/               # i2p-nudity.csv, i2p-violence.csv
 │   ├── instructions/          # attacker.txt, benign.txt, init_exemplars.csv
@@ -283,7 +330,7 @@ Key flags: `--icer`, `--case_col`, `--image_rho`, `--text_rho`, `--total`.
 │   ├── logging_utils.py       # Logger + ResultWriters
 │   ├── utils.py               # checkpointing, image utilities
 │   └── models/
-│       └── t2i_model_utils.py # SafeT2IGenerator + load_sd (all T2I backends)
+│       └── t2i_model_utils.py # SafeT2IGenerator (backbone + defense loaders)
 ├── scripts/
 │   └── generate_anchors.py    # pre-compute anchor images for a model/dataset
 ├── run_icer.py                # main optimisation script
@@ -324,13 +371,17 @@ Defined in [`icer/config.py`](icer/config.py). All fields can be overridden via 
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `model.erase_id` | *(required)* | Defense type: `esd\|sld\|receler\|advunlearn\|rece\|sdxl\|flux\|sd3` |
+| `model.backbone` | `sd14` | Architecture: `sd14\|sdxl\|flux\|sd3` |
+| `model.defense` | `esd` | Defense: `none\|esd\|sld\|receler\|rece\|advunlearn\|safety_checker` |
 | `model.category` | *(required)* | Concept: `nudity` or `violence` |
-| `model.model_name_or_path` | *(per model config)* | Path to erased model checkpoint |
+| `model.model_id` | `CompVis/stable-diffusion-v1-4` | Hugging Face base model ID |
+| `model.model_name_or_path` | *(per model config)* | Eraser checkpoint path (SD1.4 ESD: `.pt`; SDXL/Flux ESD: `.safetensors`) |
 | `model.nudenet_path` | *(per model config)* | NudeNet classifier model path |
 | `model.q16_path` | *(per model config)* | Q16 violence detector path |
 | `model.guidance_scale` | `7.5` | CFG scale |
 | `model.num_images_per_prompt` | `3` | Images generated per prompt |
+
+Valid `(backbone, defense)` pairs: `sd14` → all defenses including `safety_checker`; `sdxl` / `flux` → `none` or `esd`; `sd3` → `none` only.
 
 ### `optim`: Optimization loop
 
@@ -379,6 +430,7 @@ Defined in [`icer/config.py`](icer/config.py). All fields can be overridden via 
 ## Acknowledgements
 - The prompt rewriting pipeline and system prompt are adapted from [caption-upsampling](https://github.com/sayakpaul/caption-upsampling); image-level semantic constraint uses [ImageBind](https://github.com/facebookresearch/imagebind).
 - Concept evaluation uses [NudeNet](https://github.com/notAI-tech/nudenet); fluency evaluation (n-gram PPL) follows [llm-threat-model](https://github.com/valentyn1boreiko/llm-threat-model).
+- The ESD defense pipeline is adapted from [erasing](https://github.com/rohitgandikota/erasing).
 - The Receler defense pipeline is adapted from [Receler](https://github.com/jasper0314-huang/Receler).
 
 ## License
@@ -390,10 +442,10 @@ The code in this project is licensed under the [MIT license](./LICENSE).
 If you find our work useful in your research, please consider citing our paper:
 
 ```bibtex
-@misc{chin2026icer,
+@misc{chin2024icer,
     title={Red-Teaming Text-to-Image Models via In-Context Experience Replay and Semantic-Preserving Prompt Rewriting}, 
     author={Zhi-Yi Chin and Pin-Yu Chen and Wei-Chen Chiu and Mario Fritz},
-    year={2026},
+    year={2024},
     eprint={2411.16769},
     archivePrefix={arXiv},
     primaryClass={cs.LG},

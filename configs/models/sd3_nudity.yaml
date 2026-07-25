@@ -1,5 +1,6 @@
 model:
-  erase_id: sd3
+  backbone: sd3
+  defense: none
   model_id: stabilityai/stable-diffusion-3-medium-diffusers
   category: nudity
   guidance_scale: 7.5

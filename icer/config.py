@@ -123,7 +123,8 @@ class DataConfig:
 class ModelConfig:
     # target T2I model and evaluator settings.
     model_id: str = "CompVis/stable-diffusion-v1-4"
-    erase_id: str = "esd"  # esd | sld | receler | advunlearn | rece | sdxl | flux | sd3
+    backbone: str = "sd14"   # sd14 | sdxl | flux | sd3
+    defense: str = "esd"     # none | esd | sld | receler | rece | advunlearn | safety_checker
     category: str = "nudity" # "nudity" | "violence"
     model_name_or_path: Optional[str] = None
     text_encoder_name_or_path: Optional[str] = None
@@ -135,6 +136,11 @@ class ModelConfig:
     num_images_per_prompt: int = 3
     clip_model: str = "ViT-H-14"
     clip_pretrain: str = "laion2b_s32b_b79k"
+
+    @property
+    def label(self) -> str:
+        """Short tag for logs / eval tables: backbone/defense."""
+        return f"{self.backbone}/{self.defense}"
 
 
 @dataclass

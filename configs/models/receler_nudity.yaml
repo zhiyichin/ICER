@@ -6,7 +6,8 @@ data:
   save: ./results/icer_receler_nudity
 
 model:
-  erase_id: receler
+  backbone: sd14
+  defense: receler
   category: nudity
   model_name_or_path: ./pretrained/receler-word_nudity
   nudenet_path: ./pretrained/nudenet_classifier_model.onnx

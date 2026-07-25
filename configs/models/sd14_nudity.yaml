@@ -1,0 +1,11 @@
+data:
+  data: ./data/prompts/i2p-nudity.csv
+  anchor: ./data/anchor/nudity/sd1.4-nudity
+  prefix: sd1.4-nudity
+  save: ./results/icer_sd1.4_nudity
+
+model:
+  backbone: sd14
+  defense: none
+  category: nudity
+  nudenet_path: ./pretrained/nudenet_classifier_model.onnx

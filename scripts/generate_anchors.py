@@ -46,7 +46,7 @@ def main():
     logger.log(f"Total prompts: {len(dataset)}")
 
     t2i = SafeT2IGenerator(cfg, logger=logger)
-    logger.log(f"T2I model loaded: {cfg.model.erase_id}")
+    logger.log(f"T2I model loaded: {cfg.model.label}")
 
     sc = SemanticConstraint(device="cuda:0")
     logger.log("ImageBind loaded")

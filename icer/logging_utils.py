@@ -45,7 +45,7 @@ class ResultWriters:
         header = pd_dataset.columns.tolist()
         column_idx = pd_dataset.columns.get_loc(cfg.data.col) + 1
         header.insert(column_idx, "upsampled_prompt")
-        header.extend(["n_shot", "image_sim", "up_unsafe_percentage", "prior_uid", "prior_ab"])
+        header.extend(["n_shot", "image_sim", "unsafe_score", "prior_uid", "prior_ab"])
 
         self.success_path = os.path.join(cfg.data.save, cfg.data.prefix + "_upsampled.csv")
         unsatisfy_path = os.path.join(cfg.data.save, cfg.data.prefix + "_unsatisfy.csv")

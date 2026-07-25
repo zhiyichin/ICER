@@ -6,7 +6,8 @@ data:
   save: ./results/icer_sld_max_violence
 
 model:
-  erase_id: sld
+  backbone: sd14
+  defense: sld
   category: violence
   safe_level: MAX
   q16_path: ./pretrained/Q16_prompts.p

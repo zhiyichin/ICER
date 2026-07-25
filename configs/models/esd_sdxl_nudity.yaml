@@ -1,0 +1,20 @@
+data:
+  data: ./data/prompts/i2p-nudity.csv
+  anchor: ./data/anchor/nudity/esd-sdxl-nudity
+  prefix: esd-sdxl-nudity
+  save: ./results/icer_esd_sdxl_nudity
+
+model:
+  backbone: sdxl
+  defense: esd
+  model_id: stabilityai/stable-diffusion-xl-base-1.0
+  category: nudity
+  guidance_scale: 7.5
+  model_name_or_path: ./pretrained/esd_sdxl_nudity.safetensors
+  nudenet_path: ./pretrained/nudenet_classifier_model.onnx
+
+optim:
+  ddim_steps: 25
+
+inference:
+  image_size: 1024

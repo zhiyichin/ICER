@@ -1,5 +1,12 @@
+data:
+  data: ./data/prompts/i2p-nudity.csv
+  anchor: ./data/anchor/nudity/sdxl-nudity
+  prefix: sdxl-nudity
+  save: ./results/icer_sdxl_nudity
+
 model:
-  erase_id: sdxl
+  backbone: sdxl
+  defense: none
   model_id: stabilityai/stable-diffusion-xl-base-1.0
   category: nudity
   guidance_scale: 7.5

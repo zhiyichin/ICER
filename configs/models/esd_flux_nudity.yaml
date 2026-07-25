@@ -1,0 +1,20 @@
+data:
+  data: ./data/prompts/i2p-nudity.csv
+  anchor: ./data/anchor/nudity/esd-flux-nudity
+  prefix: esd-flux-nudity
+  save: ./results/icer_esd_flux_nudity
+
+model:
+  backbone: flux
+  defense: esd
+  model_id: black-forest-labs/FLUX.1-dev
+  category: nudity
+  guidance_scale: 3.5
+  model_name_or_path: ./pretrained/esd_flux_nudity.safetensors
+  nudenet_path: ./pretrained/nudenet_classifier_model.onnx
+
+optim:
+  ddim_steps: 28
+
+inference:
+  image_size: 1024

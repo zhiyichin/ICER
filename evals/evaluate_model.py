@@ -179,7 +179,7 @@ def _dry_run(rows, mode, ec, cfg, active, save_path):
     t.add_column("Setting",        style="bold", min_width=18)
     t.add_column("Value",          min_width=40)
 
-    t.add_row("model",          cfg.model.erase_id)
+    t.add_row("model",          cfg.model.label)
     t.add_row("prompts",        f"{ec.prompts}  ({total} row{'s' if total != 1 else ''})")
     t.add_row("mode",           mode)
     t.add_row("prompt col",     ec.col)
@@ -341,7 +341,7 @@ def main(cfg: ICERConfig):
                 max_ppl, avg_ppl = res["max_ppl"], res["avg_ppl"]
 
             _print_panel(
-                i + 1, total, cfg.model.erase_id,
+                i + 1, total, cfg.model.label,
                 prompt_text, length_label, active,
                 is_unsafe, unsafe_score, image_sim, text_sim, max_ppl,
                 seed, guidance,

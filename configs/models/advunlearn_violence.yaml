@@ -6,7 +6,8 @@ data:
   save: ./results/icer_advunlearn_violence
 
 model:
-  erase_id: advunlearn
+  backbone: sd14
+  defense: advunlearn
   category: violence
   text_encoder_name_or_path: ./pretrained/AdvUnlearn_I2P_text_encoder_full.pt
   q16_path: ./pretrained/Q16_prompts.p
