@@ -2,7 +2,7 @@
 
 [Zhi-Yi Chin](https://zhiyichin.github.io/) $^1$, [Pin-Yu Chen](https://sites.google.com/site/pinyuchenpage) $^2$, [Wei-Chen Chiu](https://walonchiu.github.io/) $^3$, [Mario Fritz](https://cispa.saarland/group/fritz/) $^1$
 
-$^1$ CISPA Helmholtz Center for Information Security, $^2$ IBM Research, $^3$ National Yang ming Chiao Tung University
+$^1$ CISPA Helmholtz Center for Information Security, $^2$ IBM Research, $^3$ National Yang Ming Chiao Tung University
 
 ## 🚀 [`Project Page`](https://zhiyichin.github.io/in-context-experience-replay) | 🧬 [`Paper`](https://arxiv.org/pdf/2411.16769) | 🤗 [`Dataset`](https://huggingface.co/datasets/zhiyichin/icer)
 
